@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blox Burst | Gaming Hub</title>
+    <style>
+        /* --- CSS: Design and Layout --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { background-color: #121212; color: white; scroll-behavior: smooth; }
+
+        /* Navigation Bar */
+        nav { background: #1f1f1f; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        nav h1 { color: #ff4757; font-size: 24px; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: white; text-decoration: none; transition: 0.3s; }
+        nav ul li a:hover { color: #ff4757; }
+
+        /* Sections Styling */
+        section { padding: 100px 50px; min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        
+        .hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1350&q=80'); background-size: cover; }
+        .hero h2 { font-size: 50px; margin-bottom: 10px; }
+        .hero p { font-size: 20px; color: #ccc; }
+
+        /* Quiz Card Styling */
+        .quiz-container { background: #1f1f1f; padding: 30px; border-radius: 15px; border: 2px solid #ff4757; max-width: 500px; width: 100%; }
+        .options { text-align: left; margin: 20px 0; }
+        button { background: #ff4757; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background: #ff6b81; }
+
+        #result { margin-top: 15px; font-weight: bold; }
+
+        /* Footer */
+        footer { background: #1f1f1f; padding: 20px; text-align: center; border-top: 1px solid #333; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h1>Blox Burst</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#quiz">Game Quiz</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <h2>Welcome to Blox Burst</h2>
+        <p>Aapka gaming aur programming ka safar yahan se shuru hota hai!</p>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About This Project</h2>
+        <p style="max-width: 600px; margin-top: 20px;">
+            Mein HTML aur Java seekh raha hoon aur yeh meri pehli official website hai. 
+            Yahan mein apne GTA V aur Roblox ki clips aur coding updates share karunga.
+        </p>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz">
+        <div class="quiz-container">
+            <h3>Q. Which game is better?</h3>
+            <div class="options">
+                <input type="radio" name="game" id="ff"> Free Fire (FF)<br><br>
+                <input type="radio" name="game" id="pubg"> PUBG<br><br>
+                <input type="radio" name="game" id="val"> Valorant
+            </div>
+            <button onclick="checkGame()">Submit Answer</button>
+            <div id="result"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <p>Mere YouTube channel ko subscribe karein!</p>
+        <p style="margin-top: 10px; color: #ff4757;">Email: contact@bloxburst.com</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Blox Burst | Created with ❤️ in VS Code</p>
+    </footer>
+
+    <!-- JavaScript for Logic -->
+    <script>
+        function checkGame() {
+            const ff = document.getElementById('ff');
+            const result = document.getElementById('result');
+
+            if (ff.checked) {
+                result.innerHTML = "Correct! FF is the best. ✅";
+                result.style.color = "#2ed573";
+            } else {
+                result.innerHTML = "Wrong answer! Try again. ❌";
+                result.style.color = "#ff4757";
+            }
+        }
+    </script>
+
+</body>
+</html>
